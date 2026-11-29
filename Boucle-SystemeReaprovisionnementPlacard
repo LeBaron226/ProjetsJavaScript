@@ -1,0 +1,97 @@
+const pantry = [
+  { sku: "A10", name: "Tomatoes", qty: 4, expires: "2027-01-01", zone: "fridge" },
+  { sku: "D43", name: "Pineapples", qty: 2, expires: "2020-01-01", zone: "general" }
+];
+
+const rawData = [
+  "A10|Tomatoes|5|2027-01-01",
+  "B21|Bananas|10|2027-01-01",
+  "C32|Eggs|3|2027-01-01|fridge",
+  "C32|Eggs|3|2027-01-01",
+  "D43|Pineapples|0|2027-01-01",
+  "E54|Peppers|-1|2027-01-01|fridge"
+];
+
+function parseShipment(rawData) {
+    let  raw = [...rawData];
+    let result = [];
+
+    first: for (let i = 0; i < raw.length; i++) {
+               let str = raw[i];
+               let obj = str.split("|");
+               let object = {};
+               
+               object.sku = obj[0];
+               object.name = obj[1];
+               object.qty = parseInt(obj[2]);
+               object.expires = obj[3];
+               
+               if (obj.length > 4) {
+                   object.zone = obj[4];
+               } else {
+                   object.zone = "general";
+               }
+               
+               for (let part of result) {
+                if (part.sku === object.sku) {
+                    continue first
+                };
+               }
+               
+               result.push(object);
+               }
+
+    return result
+};
+
+function planRestock(pantry, shipment) {
+    let result = [];
+    let ship = [...shipment];
+    
+    for (let shiper of ship) {
+        let skuInsku = false;
+        for (let pant of pantry) {
+           if (pant.sku === shiper.sku) {
+            skuInsku = true
+            break
+           };
+        }
+        
+        if (shiper.qty <= 0) {
+                result.push({ type: "discard", item: shiper });
+        } else {
+            if (skuInsku) {
+                result.push({ type: "restock", item: shiper });
+            } else {
+                result.push({ type: "donate", item: shiper });
+            };
+        } ;
+    }
+    
+    return result
+};
+
+function groupByZone(actions) {
+    let action = [...actions];
+    let result = {};
+
+    for (let act of action) {
+        let newZone = act.item.zone;
+        if (!result[newZone]) {
+            result[newZone] = [];
+            result[newZone].push(act) 
+        } else {
+            result[newZone].push(act)
+        };
+    };
+
+    return result
+};
+
+function clonePantry(pantry) {
+    let result = pantry.map( i => ({...i}));
+    return result
+};
+
+let result = groupByZone(planRestock(clonePantry(pantry), parseShipment(rawData)));
+console.log(result);
