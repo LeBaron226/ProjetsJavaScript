@@ -1,0 +1,23 @@
+console.log("Entrer vos reels pour la resolution de l'equation");
+let a = 25;
+let b = 10;
+let c = 1;
+
+let delta = (b**2)-4*a*c;
+console.log(`delta est ${delta}`);
+if (delta === 0) {
+    let x = -b/(2*a);
+    console.log(x);
+};
+if (delta > 0) {
+    let x1 = (-b-(Math.sqrt(delta)))/2*a;
+    let x2 = (-b+(Math.sqrt(delta)))/2*a;
+    console.log(x1, x2);
+} else {
+    console.log("Aucun reel x ne correspond a la solution a cet equation");
+};
+
+const prompt = require("prompt-sync")();
+const valeur = prompt("Entrerune valeur: ");
+
+console.log(valeur**2);
