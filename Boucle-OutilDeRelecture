@@ -1,0 +1,85 @@
+function isPalindrome(word) {
+    let newWord = word.toLowerCase();
+    let reversedWord = newWord.split("").reverse().join("");
+    
+    if (newWord === reversedWord) {
+        return true
+    } else {
+        return false
+    };
+};
+
+function findPalindromeBreaks(words) {
+    let newWords = [...words];
+    let result = [];
+
+    if (newWords.length === 0) {
+        return result
+    };
+
+    for (let i = 0; i < newWords.length; i++) {
+        let word = newWords[i];
+
+        if (isPalindrome(word)) {
+            continue
+        } else {
+            result.push(i);
+        };
+    };
+
+    return result
+};
+
+
+function findRepeatedPhrases(words, phraseLength) {
+  if (phraseLength >= words.length) {
+    return [];
+  }
+
+  const result = [];
+  const dernierDebut = words.length - phraseLength;
+
+  for (let i = 0; i <= dernierDebut; i++) {
+    const groupe = words.slice(i, i + phraseLength).join(" ");
+    let compteur = 0;
+
+    for (let j = 0; j <= dernierDebut; j++) {
+      const autreGroupe = words.slice(j, j + phraseLength).join(" ");
+      if (autreGroupe === groupe) {
+        compteur++;
+      }
+    }
+
+    if (compteur > 1) {
+      result.push(i);
+    }
+  }
+
+  return result;
+}
+
+
+
+function analyzeTexts(texts, phraseLength) {
+    let result = [];
+    if (texts.length === 0) {
+        return result
+    };
+
+    for (let i = 0; i < texts.length; i++) {
+        result.push({
+            repeatedPhrases: findRepeatedPhrases(texts[i], phraseLength),
+            palindromeBreaks: findPalindromeBreaks(texts[i])
+        });
+    };
+
+    return result
+};
+
+console.log(findRepeatedPhrases(["the", "cat", "sat", "the", "cat"], 2));
+console.log(`a
+    
+    
+    a`);
+
+
