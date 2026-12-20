@@ -1,0 +1,22 @@
+function pyramid(str, num, bool) {
+    let result = "\n";
+    let base = 1 + (2*(num -1));
+    let spaceF = (base - 1)/2;
+    let spaceT = 0
+    let rep = 1;
+    for (let i =1; i <= num; i++) {
+        if(bool) {
+            result = result + " ".repeat(spaceT) + str.repeat(base) + "\n";
+            spaceT++
+            base -= 2;
+        } else {
+            result = result + " ".repeat(spaceF) + str.repeat(rep) + "\n";
+            spaceF--
+            rep += 2;
+        };
+    };
+    return result;
+};
+console.log(pyramid("o", 4, false));
+
+console.log(pyramid("o", 4, true));

@@ -1,0 +1,57 @@
+function getAverage(scores) {
+    let result = 0;
+    for (let score of scores) {
+        result += score;
+    };
+    result = result / scores.length;
+    return result
+};
+console.log(getAverage([1,2,3]));
+
+function getGrade(note) {
+    let result;
+    if (note === 100) {
+        result = "A+";
+    } else if (note >= 90) {
+        result = "A";
+    } else if (note >= 80) {
+        result = "B";
+    } else if (note >= 70) {
+        result = "C";
+    } else if (note >= 60) {
+        result = "D";
+    } else if (note >= 0) {
+        result = "F";
+    };
+    return result
+};
+console.log(getGrade(88));
+console.log(getGrade(34));
+console.log(getGrade(-6));
+
+function hasPassingGrade(score) {
+    let result = true;
+    let grade = getGrade(score);
+    if (grade === "F") {
+        result = false;
+    };
+    return result
+};
+console.log(hasPassingGrade(18));
+console.log(hasPassingGrade(67));
+console.log(hasPassingGrade(-9));
+
+function studentMsg(scores, score) {
+    let average = getAverage(scores);
+    let grade = getGrade(score);
+    let pass = hasPassingGrade(score);
+    let result;
+    if (pass === true) {
+        result = `Class average: ${average}. Your grade: ${grade}. You passed the course.`;
+    } else {
+        result = `Class average: ${average}. Your grade: ${grade}. You failed the course.`;
+    };
+    return result
+};
+console.log(studentMsg([12, 22, 32, 42, 52, 62, 72, 92], 85));
+console.log(studentMsg([92, 88, 12, 77, 57, 100, 67, 38, 97, 89], 37));

@@ -1,0 +1,15 @@
+function largestOfAll(array) {
+    let result = [];
+    for (let arr of array) {
+        let bigestNum = arr[0]
+        for (let i = 1; i < arr.length; i++) {
+            if (arr[i] > bigestNum) {
+                bigestNum = arr[i];
+            };
+        };
+        result.push(bigestNum);
+    };
+    return result;
+};
+
+console.log(largestOfAll([[1,2,3], [4,5,6], [789]]));
